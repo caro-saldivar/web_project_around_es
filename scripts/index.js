@@ -40,6 +40,8 @@ const editProfileDescription = document.querySelector(
   ".popup__input_type_description",
 );
 const submitProfile = document.querySelector("#edit-profile-form");
+const cardTemplate = document.querySelector("#card-template");
+const cardContainer = document.querySelector(".cards__list");
 
 //------ comienzan acciones
 editProfileButton.addEventListener("click", handleOpenEditModal);
@@ -47,6 +49,10 @@ submitProfile.addEventListener("submit", handleProfileFormSubmit);
 
 closeEditProfile.addEventListener("click", function () {
   closeModal(openProfileModal);
+});
+
+initialCards.forEach(function (card) {
+  renderCard(card.name, card.link, cardContainer);
 });
 
 //------ funciones "dentro" de las acciones
@@ -74,4 +80,23 @@ function handleProfileFormSubmit(evt) {
   profileName.textContent = editProfileName.value;
   profileDescription.textContent = editProfileDescription.value;
   closeModal(openProfileModal);
+}
+
+function getCardElement(
+  name = "Sin título",
+  link = "./images/placeholder.jpg",
+) {
+  const cardElement = cardTemplate.content.cloneNode(true);
+  const cardTitle = cardElement.querySelector(".card__title");
+  const cardImage = cardElement.querySelector(".card__image");
+
+  cardImage.src = link;
+  cardImage.alt = name;
+  cardTitle.textContent = name;
+
+  return cardElement;
+}
+
+function renderCard(name, link, cardContainer) {
+  cardContainer.prepend(getCardElement(name, link));
 }
