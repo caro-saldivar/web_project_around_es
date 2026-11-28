@@ -50,6 +50,11 @@ const newCardTitle = document.querySelector(".popup__input_type_card-name");
 const newCardImage = document.querySelector(".popup__input_type_url");
 const submitNewCard = openCardModal.querySelector("#new-card-form");
 
+const imageModal = document.querySelector("#image-popup");
+const closeImageModal = imageModal.querySelector(".popup__close");
+const imageModalImage = imageModal.querySelector(".popup__image");
+const imageModalCaption = imageModal.querySelector(".popup__caption");
+
 //------ comienzan acciones
 editProfileButton.addEventListener("click", handleOpenEditModal);
 submitProfile.addEventListener("submit", handleProfileFormSubmit);
@@ -65,6 +70,10 @@ newCardBtn.addEventListener("click", handleOpenCardModal); // abrir pop-up card
 submitNewCard.addEventListener("submit", handleCardFormSubmit);
 closeCardModal.addEventListener("click", function () {
   closeModal(openCardModal);
+});
+
+closeImageModal.addEventListener("click", function () {
+  closeModal(imageModal);
 });
 
 //------ funciones "dentro" de las acciones
@@ -112,6 +121,8 @@ function getCardElement(
   const deleteButton = cardElement.querySelector(".card__delete-button");
   deleteButton.addEventListener("click", handleDeleteButton);
 
+  cardImage.addEventListener("click", handleOpenImageModal);
+
   return cardElement;
 }
 
@@ -141,4 +152,17 @@ function handleDeleteButton(evt) {
   evt.preventDefault();
   const card = evt.target.closest(".card");
   card.remove();
+}
+
+function handleOpenImageModal(evt) {
+  openModal(imageModal);
+  console.log("abrir esta publicación");
+
+  const cardTitle = evt.target.closest(".card").querySelector(".card__title");
+  imageModalCaption.textContent = cardTitle.textContent;
+
+  const cardImage = evt.target.closest(".card").querySelector(".card__image");
+  imageModalImage.src = cardImage.src;
+
+  imageModalImage.alt = cardTitle.textContent;
 }
