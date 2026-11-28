@@ -43,16 +43,28 @@ const submitProfile = document.querySelector("#edit-profile-form");
 const cardTemplate = document.querySelector("#card-template");
 const cardContainer = document.querySelector(".cards__list");
 
+const newCardBtn = document.querySelector(".profile__add-button");
+const openCardModal = document.querySelector("#new-card-popup");
+const closeCardModal = openCardModal.querySelector(".popup__close");
+const newCardTitle = document.querySelector(".popup__input_type_card-name");
+const newCardImage = document.querySelector(".popup__input_type_url");
+const submitNewCard = openCardModal.querySelector("#new-card-form");
+
 //------ comienzan acciones
 editProfileButton.addEventListener("click", handleOpenEditModal);
 submitProfile.addEventListener("submit", handleProfileFormSubmit);
-
 closeEditProfile.addEventListener("click", function () {
   closeModal(openProfileModal);
 });
 
 initialCards.forEach(function (card) {
   renderCard(card.name, card.link, cardContainer);
+});
+
+newCardBtn.addEventListener("click", handleOpenCardModal); // abrir pop-up card
+submitNewCard.addEventListener("submit", handleCardFormSubmit);
+closeCardModal.addEventListener("click", function () {
+  closeModal(openCardModal);
 });
 
 //------ funciones "dentro" de las acciones
@@ -99,4 +111,17 @@ function getCardElement(
 
 function renderCard(name, link, cardContainer) {
   cardContainer.prepend(getCardElement(name, link));
+}
+
+function handleOpenCardModal() {
+  console.log("clic detectado");
+  openModal(openCardModal);
+  fillProfileForm();
+}
+
+function handleCardFormSubmit(evt) {
+  evt.preventDefault();
+  console.log(newCardTitle.value, newCardImage.value, cardContainer);
+  renderCard(newCardTitle.value, newCardImage.value, cardContainer);
+  closeModal(openCardModal);
 }
