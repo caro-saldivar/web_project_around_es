@@ -109,6 +109,9 @@ function getCardElement(
   const likeButton = cardElement.querySelector(".card__like-button");
   likeButton.addEventListener("click", handleLikeButton);
 
+  const deleteButton = cardElement.querySelector(".card__delete-button");
+  deleteButton.addEventListener("click", handleDeleteButton);
+
   return cardElement;
 }
 
@@ -132,4 +135,10 @@ function handleLikeButton(evt) {
   evt.preventDefault();
   console.log("le diste like :)");
   evt.target.classList.toggle("card__like-button_is-active");
+}
+
+function handleDeleteButton(evt) {
+  evt.preventDefault();
+  const card = evt.target.closest(".card");
+  card.remove();
 }
