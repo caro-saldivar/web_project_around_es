@@ -106,6 +106,9 @@ function getCardElement(
   cardImage.alt = name;
   cardTitle.textContent = name;
 
+  const likeButton = cardElement.querySelector(".card__like-button");
+  likeButton.addEventListener("click", handleLikeButton);
+
   return cardElement;
 }
 
@@ -121,7 +124,12 @@ function handleOpenCardModal() {
 
 function handleCardFormSubmit(evt) {
   evt.preventDefault();
-  console.log(newCardTitle.value, newCardImage.value, cardContainer);
   renderCard(newCardTitle.value, newCardImage.value, cardContainer);
   closeModal(openCardModal);
+}
+
+function handleLikeButton(evt) {
+  evt.preventDefault();
+  console.log("le diste like :)");
+  evt.target.classList.toggle("card__like-button_is-active");
 }
