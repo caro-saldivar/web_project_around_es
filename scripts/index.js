@@ -25,10 +25,6 @@ const initialCards = [
   },
 ];
 
-initialCards.forEach(function (place) {
-  console.log(place.name);
-});
-
 //---------------------------
 const editProfileButton = document.querySelector(".profile__edit-button");
 const openProfileModal = document.querySelector("#edit-popup");
@@ -54,27 +50,6 @@ const imageModal = document.querySelector("#image-popup");
 const closeImageModal = imageModal.querySelector(".popup__close");
 const imageModalImage = imageModal.querySelector(".popup__image");
 const imageModalCaption = imageModal.querySelector(".popup__caption");
-
-//------ comienzan acciones
-editProfileButton.addEventListener("click", handleOpenEditModal);
-submitProfile.addEventListener("submit", handleProfileFormSubmit);
-closeEditProfile.addEventListener("click", function () {
-  closeModal(openProfileModal);
-});
-
-initialCards.forEach(function (card) {
-  renderCard(card.name, card.link, cardContainer);
-});
-
-newCardBtn.addEventListener("click", handleOpenCardModal); // abrir pop-up card
-submitNewCard.addEventListener("submit", handleCardFormSubmit);
-closeCardModal.addEventListener("click", function () {
-  closeModal(openCardModal);
-});
-
-closeImageModal.addEventListener("click", function () {
-  closeModal(imageModal);
-});
 
 //------ funciones "dentro" de las acciones
 function openModal(popup) {
@@ -166,3 +141,24 @@ function handleOpenImageModal(evt) {
 
   imageModalImage.alt = cardTitle.textContent;
 }
+
+//------ comienzan acciones
+editProfileButton.addEventListener("click", handleOpenEditModal);
+submitProfile.addEventListener("submit", handleProfileFormSubmit);
+closeEditProfile.addEventListener("click", function () {
+  closeModal(openProfileModal);
+});
+
+initialCards.forEach(function (card) {
+  renderCard(card.name, card.link, cardContainer);
+});
+
+newCardBtn.addEventListener("click", handleOpenCardModal); // abrir pop-up card
+submitNewCard.addEventListener("submit", handleCardFormSubmit);
+closeCardModal.addEventListener("click", function () {
+  closeModal(openCardModal);
+});
+
+closeImageModal.addEventListener("click", function () {
+  closeModal(imageModal);
+});
